@@ -1,0 +1,67 @@
+services:
+
+  #MySQL
+  mysql:
+    image: mysql:8.0
+    container_name: stayhub_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: Buenos_aires450
+      MYSQL_DATABASE: stayhub
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-pBuenos_aires450"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # MongoDB 
+  mongo:
+    image: mongo:7
+    container_name: stayhub_mongo
+    restart: unless-stopped
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+    # Back
+  backend:
+    build:
+      context: ./back
+      dockerfile: Dockerfile
+    container_name: stayhub_backend
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      mongo:
+        condition: service_healthy
+    environment:
+      PORT: 8080
+      MYSQL_DSN: root:Buenos_aires450@tcp(mysql:3306)/stayhub?charset=utf8mb4&parseTime=True&loc=Local
+      MONGO_URI: mongodb://mongo:27017
+      MONGO_DB_NAME: stayhub
+      JWT_SECRET: stayhub_secret_key_2025
+    ports:
+      - "8080:8080"
+
+   # Front
+  frontend:
+    build:
+      context: ./front
+      dockerfile: Dockerfile
+    container_name: stayhub_frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+
+volumes:
+  mysql_data:
+  mongo_data:
