@@ -3,16 +3,12 @@ package services
 import (
 	"context"
 	"errors"
-	"strings"
 	"time"
-	"unicode"
 
 	"arqui-soft-1/config"
 	"arqui-soft-1/models"
 	"go.mongodb.org/mongo-driver/bson"
 	"go.mongodb.org/mongo-driver/bson/primitive"
-	"golang.org/x/text/transform"
-	"golang.org/x/text/unicode/norm"
 )
 
 const coleccionAlojamientos = "alojamientos_detalle"
@@ -20,6 +16,7 @@ const coleccionAlojamientos = "alojamientos_detalle"
 type CreateAlojamientoRequest struct {
 	Nombre      string   `json:"nombre"       binding:"required"`
 	PrecioNoche float64  `json:"precio_noche" binding:"required,gt=0"`
+	Capacidad   int      `json:"capacidad"    binding:"required,min=1"`
 	Fotos       []string `json:"fotos"`
 	Direccion   string   `json:"direccion"    binding:"required"`
 	Ciudad      string   `json:"ciudad"       binding:"required"`
@@ -29,6 +26,7 @@ type CreateAlojamientoRequest struct {
 type UpdateAlojamientoRequest struct {
 	Nombre      string   `json:"nombre"`
 	PrecioNoche float64  `json:"precio_noche"`
+	Capacidad   int      `json:"capacidad"`
 	Disponible  *bool    `json:"disponible"`
 	Fotos       []string `json:"fotos"`
 	Direccion   string   `json:"direccion"`
@@ -44,22 +42,13 @@ type FiltrosAlojamiento struct {
 	ValoracionMin  float64
 }
 
-func normalizarTexto(s string) string {
-	t := transform.Chain(norm.NFD, transform.RemoveFunc(func(r rune) bool {
-		return unicode.Is(unicode.Mn, r)
-	}), norm.NFC)
-	result, _, _ := transform.String(t, s)
-	return strings.ToLower(result)
-}
-
 func GetAlojamientos(filtros FiltrosAlojamiento) ([]models.AlojamientoResponse, error) {
 	query := config.DB.Where("disponible = ?", true)
 
 	if filtros.Ciudad != "" {
-		ciudadNorm := normalizarTexto(filtros.Ciudad)
 		query = query.Where(
-			"LOWER(CONVERT(ciudad USING utf8mb4)) LIKE ?",
-			"%"+ciudadNorm+"%",
+			"ciudad LIKE ? COLLATE utf8mb4_general_ci",
+			"%"+filtros.Ciudad+"%",
 		)
 	}
 
@@ -122,11 +111,17 @@ func CreateAlojamiento(gestorID uint, req CreateAlojamientoRequest) (*models.Alo
 
 	mongoID := result.InsertedID.(primitive.ObjectID).Hex()
 
+	cap := req.Capacidad
+	if cap < 1 {
+		cap = 1
+	}
+
 	alojamiento := &models.Alojamiento{
 		GestorID:    gestorID,
 		Nombre:      req.Nombre,
 		Ciudad:      req.Ciudad,
 		PrecioNoche: req.PrecioNoche,
+		Capacidad:   cap,
 		Disponible:  true,
 		MongoID:     mongoID,
 	}
@@ -150,6 +145,9 @@ func UpdateAlojamiento(id, gestorID uint, req UpdateAlojamientoRequest) error {
 	}
 	if req.PrecioNoche > 0 {
 		updates["precio_noche"] = req.PrecioNoche
+	}
+	if req.Capacidad > 0 {
+		updates["capacidad"] = req.Capacidad
 	}
 	if req.Disponible != nil {
 		updates["disponible"] = *req.Disponible

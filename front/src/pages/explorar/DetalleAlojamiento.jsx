@@ -141,6 +141,12 @@ export default function DetalleAlojamiento() {
               {formatPrecio(alojamiento.precio_noche)}
               <span className="text-base font-normal text-gray-400"> / noche</span>
             </p>
+
+            {alojamiento.capacidad > 1 && (
+              <p className="text-sm text-gray-500 mt-1">
+                🏨 {alojamiento.capacidad} unidades disponibles
+              </p>
+            )}
           </div>
 
           {alojamiento.amenities?.length > 0 && (

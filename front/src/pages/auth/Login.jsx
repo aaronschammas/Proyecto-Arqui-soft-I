@@ -91,7 +91,7 @@ export default function Login() {
         </form>
 
         <div className="mt-6 p-4 bg-gray-50 rounded-lg text-xs text-gray-500 space-y-1">
-          <p className="font-medium text-gray-600 mb-2">Cuentas de prueba:</p>
+          <p className="font-medium text-gray-600 mb-2">Cuentas de prueba de Tino:</p>
           <p>👤 cliente1@stayhub.com / cliente123</p>
           <p>🏠 gestor1@stayhub.com / gestor123</p>
           <p>⭐ super@stayhub.com / super123</p>

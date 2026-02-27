@@ -9,6 +9,7 @@ type Alojamiento struct {
 	Ciudad      string    `gorm:"type:varchar(100);not null"     json:"ciudad"`
 	PrecioNoche float64   `gorm:"not null"                       json:"precio_noche"`
 	Disponible  bool      `gorm:"default:true"                   json:"disponible"`
+	Capacidad   int       `gorm:"not null;default:1"              json:"capacidad"`
 	MongoID     string    `gorm:"type:varchar(24)"               json:"mongo_id"`
 	CreatedAt   time.Time `json:"created_at"`
 	UpdatedAt   time.Time `json:"updated_at"`

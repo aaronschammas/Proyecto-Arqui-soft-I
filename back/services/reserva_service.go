@@ -2,6 +2,7 @@ package services
 
 import (
 	"errors"
+	"fmt"
 	"time"
 
 	"arqui-soft-1/config"
@@ -36,14 +37,17 @@ func CreateReserva(clienteID uint, req CreateReservaRequest) (*models.Reserva, e
 		return nil, errors.New("alojamiento no disponible o no encontrado")
 	}
 
-	var conflicto models.Reserva
-	resultado := config.DB.Where(
+	var reservasSolapadas int64
+	config.DB.Model(&models.Reserva{}).Where(
 		"alojamiento_id = ? AND estado = ? AND fecha_inicio < ? AND fecha_fin > ?",
 		req.AlojamientoID, models.EstadoActiva, fin, inicio,
-	).First(&conflicto)
+	).Count(&reservasSolapadas)
 
-	if resultado.Error == nil {
-		return nil, errors.New("el alojamiento ya tiene una reserva para esas fechas")
+	if int(reservasSolapadas) >= alojamiento.Capacidad {
+		if alojamiento.Capacidad == 1 {
+			return nil, errors.New("el alojamiento ya tiene una reserva para esas fechas")
+		}
+		return nil, fmt.Errorf("no hay disponibilidad: el alojamiento tiene %d reservas activas para esas fechas (capacidad máxima: %d)", reservasSolapadas, alojamiento.Capacidad)
 	}
 
 	reserva := &models.Reserva{

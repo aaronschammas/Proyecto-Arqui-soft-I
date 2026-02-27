@@ -18,13 +18,14 @@ export default function EditarAlojamiento() {
       try {
         const { data } = await getAlojamientoById(id)
         setInicial({
-          nombre:      data.nombre      || '',
+          nombre:       data.nombre       || '',
           precio_noche: data.precio_noche || '',
-          ciudad:      data.ciudad      || '',
-          direccion:   data.direccion   || '',
-          disponible:  data.disponible  ?? true,
-          fotos:       data.fotos       || [],
-          amenities:   data.amenities   || [],
+          capacidad:    data.capacidad    || 1,
+          ciudad:       data.ciudad       || '',
+          direccion:    data.direccion    || '',
+          disponible:   data.disponible   ?? true,
+          fotos:        data.fotos        || [],
+          amenities:    data.amenities    || [],
         })
       } catch {
         setError('No se pudo cargar el alojamiento')

@@ -69,6 +69,7 @@ type datosDetalle struct {
 	Nombre     string
 	Precio     float64
 	Disponible bool
+	Capacidad  int
 	Fotos      []string
 	Direccion  string
 	Ciudad     string
@@ -88,6 +89,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Departamento moderno en Palermo",
 			Precio:     18500,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?w=800"},
 			Direccion:  "Thames 1850, Piso 4",
 			Ciudad:     "Buenos Aires",
@@ -97,6 +99,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Cabaña en las sierras",
 			Precio:     12000,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1449158743715-0a90ebb6d2d8?w=800"},
 			Direccion:  "Camino a La Cumbre km 12",
 			Ciudad:     "Córdoba",
@@ -106,6 +109,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Suite frente al mar",
 			Precio:     32000,
 			Disponible: true,
+			Capacidad:  20,
 			Fotos:      []string{"https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=800"},
 			Direccion:  "Av. Costanera 450",
 			Ciudad:     "Mar del Plata",
@@ -115,6 +119,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Loft céntrico en Rosario",
 			Precio:     9500,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1555854877-bab0e564b8d5?w=800"},
 			Direccion:  "Córdoba 1200, Piso 2",
 			Ciudad:     "Rosario",
@@ -124,6 +129,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Hotel boutique en Mendoza",
 			Precio:     27000,
 			Disponible: true,
+			Capacidad:  30,
 			Fotos:      []string{"https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800"},
 			Direccion:  "San Martín 890",
 			Ciudad:     "Mendoza",
@@ -133,6 +139,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Apartamento en Recoleta",
 			Precio:     22000,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?w=800"},
 			Direccion:  "Av. Callao 320, Piso 7",
 			Ciudad:     "Buenos Aires",
@@ -142,6 +149,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Casa con pileta en Bariloche",
 			Precio:     41000,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=800"},
 			Direccion:  "Av. Los Pioneros 3200",
 			Ciudad:     "Bariloche",
@@ -151,6 +159,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Hostel céntrico en Salta",
 			Precio:     5500,
 			Disponible: true,
+			Capacidad:  15,
 			Fotos:      []string{"https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?w=800"},
 			Direccion:  "Balcarce 252",
 			Ciudad:     "Salta",
@@ -160,6 +169,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Estudio en Microcentro",
 			Precio:     8000,
 			Disponible: false,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1536376072261-38c75010e6c9?w=800"},
 			Direccion:  "Florida 540, Piso 10",
 			Ciudad:     "Buenos Aires",
@@ -169,6 +179,7 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 			Nombre:     "Villa frente al lago",
 			Precio:     55000,
 			Disponible: true,
+			Capacidad:  1,
 			Fotos:      []string{"https://images.unsplash.com/photo-1439066615861-d1af74d74000?w=800"},
 			Direccion:  "Ruta 40 km 1820",
 			Ciudad:     "Bariloche",
@@ -202,8 +213,10 @@ func crearAlojamientos(usuarios []models.User) []models.Alojamiento {
 		alojamiento := models.Alojamiento{
 			GestorID:    gestor.ID,
 			Nombre:      d.Nombre,
+			Ciudad:      d.Ciudad,
 			PrecioNoche: d.Precio,
 			Disponible:  d.Disponible,
+			Capacidad:   d.Capacidad,
 			MongoID:     mongoID,
 		}
 

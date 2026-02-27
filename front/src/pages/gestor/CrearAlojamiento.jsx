@@ -6,6 +6,7 @@ import FormAlojamiento from '../../components/FormAlojamiento'
 const INICIAL = {
   nombre: '',
   precio_noche: '',
+  capacidad: 1,
   ciudad: '',
   direccion: '',
   fotos: [],

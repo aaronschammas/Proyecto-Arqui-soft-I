@@ -58,6 +58,7 @@ export default function FormAlojamiento({ inicial, onSubmit, cargando, error }) 
     onSubmit({
       ...form,
       precio_noche: parseFloat(form.precio_noche),
+      capacidad: parseInt(form.capacidad, 10) || 1,
     })
   }
 
@@ -91,6 +92,22 @@ export default function FormAlojamiento({ inicial, onSubmit, cargando, error }) 
             required
             className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
           />
+        </div>
+
+        <div>
+          <label className="block text-sm font-medium text-gray-700 mb-1">Capacidad (unidades disponibles)</label>
+          <input
+            type="number"
+            name="capacidad"
+            value={form.capacidad}
+            onChange={handleChange}
+            placeholder="Ej: 1 para casa, 30 para hotel"
+            min="1"
+            step="1"
+            required
+            className="w-full border border-gray-300 rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-primary-500"
+          />
+          <p className="text-xs text-gray-400 mt-1">Indicá cuántas reservas simultáneas puede tener (1 para depto/casa, más si es hotel).</p>
         </div>
 
         <div>
